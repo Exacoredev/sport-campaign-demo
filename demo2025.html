@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chemigate Kuntokampanja – Modern Prototype</title>
+  
+  <!-- Tailwind CSS via CDN (for rapid prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#effdf6', 100: '#d8fbe8', 200: '#b1f5d2', 300: '#7de9b6',
+              400: '#42d591', 500: '#18b874', 600: '#0f975f', 700: '#0d7750', 800: '#0d5f41', 900: '#0b4f37'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 25px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; }
+    /* Smooth fade-in */
+    [data-animate] { opacity: 0; transform: translateY(8px); transition: all .5s ease; }
+    [data-animate].in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header / Top Nav -->
+  <header class="sticky top-0 z-30 backdrop-blur bg-white/80 border-b border-gray-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-brand-600 flex items-center justify-center text-white font-bold">CK</div>
+          <a href="#" class="text-lg font-semibold">Kuntokampanja 2025</a>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#how" class="hover:text-brand-700">Miten kampanja toimii</a>
+          <a href="#leaderboard" class="hover:text-brand-700">Tulokset</a>
+          <a href="#faq" class="hover:text-brand-700">UKK</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button class="px-3 py-2 text-sm font-medium rounded-xl border border-gray-300 hover:bg-gray-100">Kirjaudu</button>
+          <button class="px-4 py-2 text-sm font-semibold rounded-xl bg-brand-600 text-white hover:bg-brand-700">Liity kampanjaan</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-emerald-500 text-white">
+    <svg class="absolute -top-24 -right-24 w-[28rem] h-[28rem] opacity-20" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="white" d="M44.8,-70.9C57.4,-61.6,66.5,-48.2,73.5,-33.7C80.6,-19.2,85.6,-3.6,83.1,10.4C80.6,24.5,70.7,37,59.3,49.6C47.8,62.1,34.7,74.6,19,79C3.4,83.5,-15,79.8,-31.3,72.8C-47.7,65.8,-61.9,55.5,-70.2,41.5C-78.4,27.5,-80.6,9.8,-77.3,-7.5C-74.1,-24.8,-65.5,-41.8,-52.9,-51.5C-40.3,-61.2,-23.6,-63.7,-7.6,-59.4C8.3,-55.1,16.6,-44.1,44.8,-70.9Z" transform="translate(100 100)" />
+    </svg>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div data-animate class="in">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Yhdessä liikkeelle, yhdessä vaikuttaen.</h1>
+          <p class="mt-4 text-white/90 text-lg">Seuraa tiimisi edistymistä, haasta kollegat ja kerrytä hyvää – kaikki yhdessä paikassa.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#leaderboard" class="px-5 py-3 rounded-xl bg-white text-gray-900 font-semibold hover:bg-gray-100">Näytä tulokset</a>
+            <a href="#how" class="px-5 py-3 rounded-xl border border-white/30 font-semibold hover:bg-white/10">Miten kampanja toimii</a>
+          </div>
+          <dl class="mt-10 grid grid-cols-3 gap-6 text-center">
+            <div class="rounded-2xl bg-white/10 backdrop-blur p-4">
+              <dt class="text-sm text-white/80">Seuratut askeleet</dt>
+              <dd class="text-2xl font-bold">1 234 567</dd>
+            </div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur p-4">
+              <dt class="text-sm text-white/80">Tiimit</dt>
+              <dd class="text-2xl font-bold">80</dd>
+            </div>
+            <div class="rounded-2xl bg-white/10 backdrop-blur p-4">
+              <dt class="text-sm text-white/80">Osallistujat</dt>
+              <dd class="text-2xl font-bold">1 142</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="relative" data-animate>
+          <div class="rounded-3xl bg-white/10 backdrop-blur p-6 shadow-soft ring-1 ring-white/20">
+            <h3 class="text-xl font-semibold mb-4">Pikatulokset</h3>
+            <ul id="heroTop" class="space-y-3 text-sm">
+              <!-- Filled by JS -->
+            </ul>
+            <a href="#leaderboard" class="inline-block mt-6 text-sm font-medium underline decoration-white/40 hover:decoration-white">Katso koko taulukko →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold">Miten kampanja toimii</h2>
+      <p class="mt-2 text-gray-600">Helposti omaksuttavat säännöt ja selkeät tavoitteet pitävät motivaation korkealla.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl bg-white p-6 shadow-soft ring-1 ring-gray-200">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center mb-4" aria-hidden="true">🏃‍♂️</div>
+          <h3 class="font-semibold">Päivittäinen liike</h3>
+          <p class="mt-1 text-sm text-gray-600">Kirjaa arkiliikunta, kävelyt ja treenit – jokainen minuutti merkitsee.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 shadow-soft ring-1 ring-gray-200">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center mb-4" aria-hidden="true">📊</div>
+          <h3 class="font-semibold">Pistelasku</h3>
+          <p class="mt-1 text-sm text-gray-600">Tiimipisteet muodostuvat jäsenten suorituksista. Heikoin lenkki saa boostin.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 shadow-soft ring-1 ring-gray-200">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center mb-4" aria-hidden="true">⏱️</div>
+          <h3 class="font-semibold">Aikataulu</h3>
+          <p class="mt-1 text-sm text-gray-600">Viikkotavoitteet ja teemat pitävät tahdin napakkana kampanjan ajan.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 shadow-soft ring-1 ring-gray-200">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center mb-4" aria-hidden="true">💚</div>
+          <h3 class="font-semibold">Hyvänteko</h3>
+          <p class="mt-1 text-sm text-gray-600">Pisteet kertyvät yhteiseen hyvään – liike muuttaa maailmaa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard controls -->
+  <section id="leaderboard" class="py-6">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold">Tulostaulukko</h2>
+          <p class="text-gray-600">Selaa tiimejä, suodata ja järjestä.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="sr-only" for="q">Hae</label>
+          <input id="q" type="search" placeholder="Etsi tiimiä…" class="w-64 px-3 py-2 rounded-xl border border-gray-300 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <label class="sr-only" for="region">Alue</label>
+          <select id="region" class="px-3 py-2 rounded-xl border border-gray-300 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="">Kaikki alueet</option>
+            <option>Vaasa</option>
+            <option>Tampere</option>
+            <option>Oulu</option>
+          </select>
+          <label class="sr-only" for="sort">Järjestä</label>
+          <select id="sort" class="px-3 py-2 rounded-xl border border-gray-300 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+            <option value="points">Pisteet (suurin ensin)</option>
+            <option value="recent">Viimeisin aktiivisuus</option>
+            <option value="members">Jäsenmäärä</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard content -->
+  <section class="pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Top 3 highlight -->
+      <div id="top3" class="grid md:grid-cols-3 gap-6" data-animate></div>
+
+      <!-- Rest as responsive cards -->
+      <div class="mt-8">
+        <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div class="flex justify-center mt-8">
+          <button id="loadMore" class="px-5 py-2 rounded-xl border border-gray-300 bg-white shadow-sm hover:bg-gray-50">Näytä lisää</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team modal -->
+  <div id="teamModal" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 md:inset-y-0 md:right-0 md:left-auto md:w-[460px] bg-white rounded-t-3xl md:rounded-l-3xl shadow-2xl p-6 overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h3 id="teamName" class="text-xl font-bold"></h3>
+          <p id="teamMeta" class="text-sm text-gray-600 mt-1"></p>
+        </div>
+        <button id="closeModal" class="p-2 rounded-lg hover:bg-gray-100" aria-label="Sulje">
+          ✕
+        </button>
+      </div>
+      <div class="mt-6 grid gap-4">
+        <div class="rounded-2xl border border-gray-200 p-4">
+          <dl class="grid grid-cols-3 text-center">
+            <div>
+              <dt class="text-xs text-gray-500">Pisteet</dt>
+              <dd id="mPoints" class="text-xl font-semibold">–</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-gray-500">Jäsenet</dt>
+              <dd id="mMembers" class="text-xl font-semibold">–</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-gray-500">Krt/vrk</dt>
+              <dd id="mDaily" class="text-xl font-semibold">–</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="rounded-2xl border border-gray-200 p-4">
+          <h4 class="font-semibold mb-2">Viikkokehitys</h4>
+          <canvas id="trendChart" height="180"></canvas>
+        </div>
+        <div class="rounded-2xl border border-gray-200 p-4">
+          <h4 class="font-semibold mb-2">Viimeaikainen aktiivisuus</h4>
+          <ul id="activityList" class="text-sm text-gray-700 space-y-2"></ul>
+        </div>
+        <div class="flex gap-2">
+          <button class="flex-1 px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">Näytä tiimisivu</button>
+          <button class="flex-1 px-4 py-2 rounded-xl border border-gray-300 font-semibold hover:bg-gray-50">Haasta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ / Footer -->
+  <section id="faq" class="py-16 border-t border-gray-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl md:text-3xl font-bold">Usein kysyttyä</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <details class="rounded-2xl border border-gray-200 p-5 bg-gray-50/50">
+          <summary class="font-semibold cursor-pointer">Miten pisteet lasketaan?</summary>
+          <p class="mt-2 text-gray-700 text-sm">Tämä on esimerkkisivu – korvaa omilla säännöilläsi. Voit kuvata eri aktiviteettien pisteytyksen ja mahdolliset bonukset.</p>
+        </details>
+        <details class="rounded-2xl border border-gray-200 p-5 bg-gray-50/50">
+          <summary class="font-semibold cursor-pointer">Kuinka liityn tiimiin?</summary>
+          <p class="mt-2 text-gray-700 text-sm">Lisää linkki tai ohjeistus rekisteröintiin sekä tiimin valintaan tai perustamiseen.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 bg-gray-900 text-gray-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <p>© <span id="year"></span> Chemigate • Kuntokampanja</p>
+        <nav class="flex gap-6 text-sm">
+          <a href="#" class="hover:text-white">Tietosuoja</a>
+          <a href="#" class="hover:text-white">Yhteystiedot</a>
+          <a href="#" class="hover:text-white">Ohjeet</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js for quick trend visual -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Demo data + interactions (replace with real API later) -->
+  <script>
+    const TEAMS = [
+      { id: 1, name: 'Tärkkimäen virkeät', points: 1208, members: 14, dailyAvg: 6.4, region: 'Vaasa', updatedAt: '2025-10-12T10:20:00Z' },
+      { id: 2, name: 'Prosessipolkulaiset', points: 1187, members: 12, dailyAvg: 5.9, region: 'Tampere', updatedAt: '2025-10-14T08:10:00Z' },
+      { id: 3, name: 'Oulun Askel', points: 1140, members: 10, dailyAvg: 6.1, region: 'Oulu', updatedAt: '2025-10-15T07:55:00Z' },
+      { id: 4, name: 'Data & Analytics', points: 1116, members: 9, dailyAvg: 5.4, region: 'Vaasa', updatedAt: '2025-10-13T09:40:00Z' },
+      { id: 5, name: 'R&D Riemu', points: 1078, members: 11, dailyAvg: 5.1, region: 'Tampere', updatedAt: '2025-10-11T17:30:00Z' },
+      { id: 6, name: 'Tuotannon Tiikerit', points: 1042, members: 13, dailyAvg: 5.0, region: 'Vaasa', updatedAt: '2025-10-15T11:15:00Z' },
+      { id: 7, name: 'Logistiikan Leijonat', points: 998, members: 8, dailyAvg: 4.7, region: 'Oulu', updatedAt: '2025-10-10T16:05:00Z' },
+      { id: 8, name: 'LaatuLumot', points: 982, members: 7, dailyAvg: 4.9, region: 'Vaasa', updatedAt: '2025-10-13T12:25:00Z' },
+      { id: 9, name: 'Markkinoinnin Maratoonarit', points: 955, members: 6, dailyAvg: 4.3, region: 'Tampere', updatedAt: '2025-10-14T14:50:00Z' },
+      { id: 10, name: 'Sales Sprint', points: 924, members: 7, dailyAvg: 4.1, region: 'Vaasa', updatedAt: '2025-10-12T08:45:00Z' },
+      { id: 11, name: 'Finance Flow', points: 903, members: 5, dailyAvg: 4.0, region: 'Oulu', updatedAt: '2025-10-09T19:05:00Z' },
+      { id: 12, name: 'IT Ihmeet', points: 876, members: 6, dailyAvg: 3.9, region: 'Tampere', updatedAt: '2025-10-08T07:35:00Z' }
+    ];
+
+    const fmt = new Intl.NumberFormat('fi-FI');
+
+    // Simple animate-in
+    const animateEls = document.querySelectorAll('[data-animate]');
+    const onScroll = () => {
+      animateEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 60) el.classList.add('in');
+      })
+    };
+    window.addEventListener('scroll', onScroll); onScroll();
+
+    // State
+    let state = {
+      q: '',
+      region: '',
+      sort: 'points',
+      page: 1,
+      pageSize: 6,
+    };
+
+    // Elements
+    const elQ = document.getElementById('q');
+    const elRegion = document.getElementById('region');
+    const elSort = document.getElementById('sort');
+    const elTop3 = document.getElementById('top3');
+    const elGrid = document.getElementById('grid');
+    const elMore = document.getElementById('loadMore');
+    const elHeroTop = document.getElementById('heroTop');
+
+    elQ.addEventListener('input', () => { state.q = elQ.value.toLowerCase(); state.page = 1; render(); });
+    elRegion.addEventListener('change', () => { state.region = elRegion.value; state.page = 1; render(); });
+    elSort.addEventListener('change', () => { state.sort = elSort.value; state.page = 1; render(); });
+    elMore.addEventListener('click', () => { state.page++; render(); });
+
+    function daysAgo(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const d = Math.max(0, Math.floor(diff / (1000*60*60*24)));
+      if (d === 0) return 'tänään';
+      if (d === 1) return 'eilen';
+      return d + ' pv sitten';
+    }
+
+    function sortTeams(list) {
+      const arr = [...list];
+      switch (state.sort) {
+        case 'recent':
+          arr.sort((a,b) => new Date(b.updatedAt) - new Date(a.updatedAt));
+          break;
+        case 'members':
+          arr.sort((a,b) => b.members - a.members);
+          break;
+        default:
+          arr.sort((a,b) => b.points - a.points);
+      }
+      return arr;
+    }
+
+    function filterTeams(list) {
+      return list.filter(t => {
+        const matchQ = state.q ? t.name.toLowerCase().includes(state.q) : true;
+        const matchR = state.region ? t.region === state.region : true;
+        return matchQ && matchR;
+      });
+    }
+
+    function teamCard(t) {
+      return `
+        <article class="rounded-2xl bg-white ring-1 ring-gray-200 p-5 shadow-soft hover:shadow transition cursor-pointer" data-id="${t.id}" role="button" aria-label="Näytä tiimi ${t.name}">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-lg font-semibold">${t.name}</h3>
+            <span class="text-xs px-2 py-1 rounded-lg bg-gray-100 ring-1 ring-gray-200">${t.region}</span>
+          </div>
+          <dl class="mt-4 grid grid-cols-3 text-center">
+            <div>
+              <dt class="text-xs text-gray-500">Pisteet</dt>
+              <dd class="text-xl font-bold">${fmt.format(t.points)}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-gray-500">Jäsenet</dt>
+              <dd class="text-xl font-bold">${t.members}</dd>
+            </div>
+            <div>
+              <dt class="text-xs text-gray-500">Krt/vrk</dt>
+              <dd class="text-xl font-bold">${t.dailyAvg.toFixed(1)}</dd>
+            </div>
+          </dl>
+          <p class="mt-3 text-xs text-gray-500">Päivitetty ${daysAgo(t.updatedAt)}</p>
+        </article>
+      `
+    }
+
+    function render() {
+      const filtered = filterTeams(TEAMS);
+      const sorted = sortTeams(filtered);
+
+      // Hero top 3 (names only)
+      const heroTop = sortTeams(TEAMS).slice(0, 5)
+        .map((t, i) => `<li class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3"><span class="w-6 text-right">${i+1}.</span> <span class="font-medium">${t.name}</span></div>
+          <span class="tabular-nums">${fmt.format(t.points)}</span>
+        </li>`).join('');
+      elHeroTop.innerHTML = heroTop;
+
+      // Top 3 highlight
+      const top3 = sorted.slice(0,3).map((t, i) => `
+        <article class="rounded-2xl bg-white ring-1 ring-gray-200 p-6 shadow-soft">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center gap-2 text-sm text-gray-600"><span class="h-7 w-7 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-semibold">${i+1}</span> Sija</span>
+            <span class="text-xs px-2 py-1 rounded-lg bg-gray-100 ring-1 ring-gray-200">${t.region}</span>
+          </div>
+          <h3 class="text-xl font-semibold">${t.name}</h3>
+          <div class="mt-5 grid grid-cols-3 text-center">
+            <div>
+              <div class="text-xs text-gray-500">Pisteet</div>
+              <div class="text-2xl font-extrabold">${fmt.format(t.points)}</div>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500">Jäsenet</div>
+              <div class="text-2xl font-extrabold">${t.members}</div>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500">Krt/vrk</div>
+              <div class="text-2xl font-extrabold">${t.dailyAvg.toFixed(1)}</div>
+            </div>
+          </div>
+          <button data-id="${t.id}" class="mt-6 w-full px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700">Näytä tiimi</button>
+        </article>
+      `).join('');
+      elTop3.innerHTML = top3;
+
+      // Grid of the rest with pagination
+      const start = 3;
+      const end = start + state.page * state.pageSize;
+      const rest = sorted.slice(start, end).map(teamCard).join('');
+      elGrid.innerHTML = rest || '<p class="text-gray-600">Ei tuloksia valituilla suodattimilla.</p>';
+      elMore.style.display = sorted.length > end ? 'inline-flex' : 'none';
+
+      // Bind open actions
+      document.querySelectorAll('[data-id]').forEach(el => {
+        el.addEventListener('click', () => openTeam(parseInt(el.getAttribute('data-id'),10)));
+      });
+    }
+
+    // Modal & chart
+    let chart;
+    const modal = document.getElementById('teamModal');
+    const closeBtn = document.getElementById('closeModal');
+    function openTeam(id) {
+      const t = TEAMS.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('teamName').textContent = t.name;
+      document.getElementById('teamMeta').textContent = `${t.region} • päivitetty ${daysAgo(t.updatedAt)}`;
+      document.getElementById('mPoints').textContent = fmt.format(t.points);
+      document.getElementById('mMembers').textContent = t.members;
+      document.getElementById('mDaily').textContent = t.dailyAvg.toFixed(1);
+
+      // Recent activity (fake)
+      const activities = Array.from({length: 6}).map((_,i) => `
+        <li class="flex items-center justify-between">
+          <span>Treeni ${i+1}</span>
+          <span class="text-gray-500">+${(Math.random()*50+20|0)} pistettä</span>
+        </li>`).join('');
+      document.getElementById('activityList').innerHTML = activities;
+
+      // Chart data (demo trend)
+      const labels = ['vko 1','vko 2','vko 3','vko 4','vko 5','vko 6'];
+      const data = labels.map((_,i)=> Math.round(t.points/6 * (0.6 + i*0.08 + Math.random()*0.1)));
+      const ctx = document.getElementById('trendChart');
+      if (chart) chart.destroy();
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{ label: 'Pistekertymä', data, tension: .35 }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { ticks: { callback: (v) => fmt.format(v) } }
+          }
+        }
+      });
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal.firstElementChild) closeModal(); });
+    window.addEventListener('keydown', (e)=> { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+    // Init
+    document.getElementById('year').textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
