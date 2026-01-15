@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="fi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Kuntokampanja – Demo one-pager</title>
+    <style>
+        :root {
+            /* Palette derived from hero image (safe defaults). Replace with exact brand values if needed. */
+            --bg: #f6fbff;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(15, 23, 42, .10);
+
+            --primary: #2f8d3a;
+            /* green */
+            --primary-700: #25722f;
+            --accent: #f6c84c;
+            /* yellow */
+            --accent-700: #e7b62e;
+
+            --sky: #a7dff2;
+            /* light blue */
+            --sky-700: #78c6e6;
+
+            --shadow: 0 10px 30px rgba(15, 23, 42, .10);
+            --shadow-soft: 0 8px 24px rgba(15, 23, 42, .08);
+
+            --radius: 18px;
+            --radius-sm: 14px;
+
+            /* Typography: best-effort match to reference by using a modern system stack. */
+            --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+            --container: 1120px;
+
+            --focus: 0 0 0 4px rgba(120, 198, 230, .45);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            color: var(--text);
+            background: radial-gradient(1200px 600px at 20% 0%, rgba(167, 223, 242, .35), transparent 60%),
+                radial-gradient(900px 500px at 90% 20%, rgba(246, 200, 76, .20), transparent 55%),
+                var(--bg);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        ::selection {
+            background: rgba(246, 200, 76, .55);
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+            transform: translateY(-200%);
+            transition: transform .15s ease;
+            z-index: 9999;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+            outline: none;
+            box-shadow: var(--shadow-soft), var(--focus);
+        }
+
+        /* Top nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(246, 251, 255, .70);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 23, 42, .08);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 750;
+            letter-spacing: .2px;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: conic-gradient(from 210deg, var(--primary), var(--sky-700), var(--accent));
+            box-shadow: 0 8px 18px rgba(47, 141, 58, .18);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 14px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .nav a.navlink {
+            padding: 10px 10px;
+            border-radius: 12px;
+            color: rgba(15, 23, 42, .78);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav a.navlink:hover {
+            background: rgba(167, 223, 242, .25);
+            text-decoration: none;
+        }
+
+        .nav a.navlink[aria-current="true"] {
+            background: rgba(47, 141, 58, .10);
+            color: rgba(15, 23, 42, .92);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: var(--focus);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, rgba(47, 141, 58, 1), rgba(37, 114, 47, 1));
+            color: white;
+            box-shadow: 0 10px 22px rgba(47, 141, 58, .20);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 28px rgba(47, 141, 58, .24);
+            text-decoration: none;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .72);
+            border-color: rgba(15, 23, 42, .10);
+            color: rgba(15, 23, 42, .86);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .92);
+            text-decoration: none;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: rgba(255, 255, 255, .72);
+            border: 1px solid rgba(15, 23, 42, .12);
+            border-radius: 14px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle:focus {
+            outline: none;
+            box-shadow: var(--focus);
+        }
+
+        .mobile-panel {
+            display: none;
+            padding: 0 0 14px;
+        }
+
+        .mobile-panel a {
+            display: block;
+            padding: 12px 12px;
+            border-radius: 14px;
+            font-weight: 650;
+            color: rgba(15, 23, 42, .85);
+        }
+
+        .mobile-panel a:hover {
+            background: rgba(167, 223, 242, .22);
+            text-decoration: none;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 560px;
+            display: grid;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(15, 23, 42, .06);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("Chemigate-kuntokampanja26-header-1920x750-1-1500x500.webp");
+            background-size: cover;
+            background-position: center;
+            filter: saturate(1.05) contrast(1.02);
+            transform: scale(1.02);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(15, 23, 42, .72) 0%,
+                    rgba(15, 23, 42, .58) 36%,
+                    rgba(15, 23, 42, .22) 72%,
+                    rgba(15, 23, 42, .10) 100%);
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            padding: 68px 0 64px;
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            font-size: clamp(34px, 4.2vw, 56px);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        .hero p {
+            margin: 0 0 18px;
+            font-size: 18px;
+            color: rgba(255, 255, 255, .90);
+            max-width: 54ch;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, .86);
+            border: 1px solid rgba(255, 255, 255, .40);
+            border-radius: 22px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, .20);
+            padding: 18px;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .kpi {
+            border-radius: 16px;
+            background: rgba(246, 251, 255, .82);
+            border: 1px solid rgba(15, 23, 42, .08);
+            padding: 12px;
+        }
+
+        .kpi .label {
+            font-size: 12px;
+            font-weight: 700;
+            color: rgba(71, 85, 105, .92);
+            margin-bottom: 6px;
+        }
+
+        .kpi .value {
+            font-size: 22px;
+            font-weight: 820;
+            letter-spacing: -0.02em;
+            color: rgba(15, 23, 42, .92);
+        }
+
+        .kpi .hint {
+            font-size: 12px;
+            color: rgba(71, 85, 105, .85);
+            margin-top: 4px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        /* Sections */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: clamp(26px, 2.6vw, 34px);
+            letter-spacing: -0.02em;
+        }
+
+        .section-lead {
+            margin: 10px 0 0;
+            color: rgba(71, 85, 105, .92);
+            max-width: 74ch;
+        }
+
+        .surface {
+            background: rgba(255, 255, 255, .70);
+            border: 1px solid rgba(15, 23, 42, .08);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Feature cards */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .86);
+            border: 1px solid rgba(15, 23, 42, .08);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, .06);
+            min-height: 140px;
+        }
+
+        .card .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(167, 223, 242, .60), rgba(167, 223, 242, .20));
+            border: 1px solid rgba(120, 198, 230, .35);
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .card p {
+            margin: 0;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+        }
+
+        /* Stepper */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .step {
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(15, 23, 42, .08);
+            background: rgba(255, 255, 255, .86);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            inset: -40px -40px auto auto;
+            width: 110px;
+            height: 110px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, rgba(246, 200, 76, .35), transparent 65%);
+            pointer-events: none;
+        }
+
+        .step .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: rgba(47, 141, 58, .10);
+            border: 1px solid rgba(47, 141, 58, .18);
+            color: rgba(15, 23, 42, .90);
+            font-weight: 850;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .step p {
+            margin: 0;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+        }
+
+        .note {
+            margin-top: 14px;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+            display: grid;
+            gap: 6px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .80);
+            border: 1px solid rgba(15, 23, 42, .08);
+        }
+
+        .pill svg {
+            opacity: .9;
+        }
+
+        /* Rules + accordion */
+        .rules {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .rules ul {
+            margin: 0;
+            padding-left: 18px;
+            color: rgba(71, 85, 105, .92);
+        }
+
+        .rules li {
+            margin: 8px 0;
+        }
+
+        details {
+            background: rgba(255, 255, 255, .86);
+            border: 1px solid rgba(15, 23, 42, .08);
+            border-radius: var(--radius-sm);
+            padding: 14px 14px;
+            box-shadow: 0 10px 22px rgba(15, 23, 42, .06);
+        }
+
+        details summary {
+            cursor: pointer;
+            font-weight: 800;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details summary:focus {
+            outline: none;
+            box-shadow: var(--focus);
+            border-radius: 12px;
+        }
+
+        .chev {
+            width: 22px;
+            height: 22px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(167, 223, 242, .35);
+            border: 1px solid rgba(120, 198, 230, .35);
+            flex: 0 0 auto;
+            transition: transform .15s ease;
+        }
+
+        details[open] .chev {
+            transform: rotate(180deg);
+        }
+
+        details .content {
+            margin-top: 10px;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+        }
+
+        details .content ul {
+            margin: 8px 0 0;
+            padding-left: 18px;
+        }
+
+        /* Results */
+        .results-wrap {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .results-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .link-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: rgba(37, 114, 47, 1);
+            background: rgba(47, 141, 58, .10);
+            border: 1px solid rgba(47, 141, 58, .18);
+            padding: 10px 12px;
+            border-radius: 999px;
+        }
+
+        .link-cta:hover {
+            text-decoration: none;
+            background: rgba(47, 141, 58, .14);
+        }
+
+        .table {
+            overflow: hidden;
+            border-radius: var(--radius);
+            border: 1px solid rgba(15, 23, 42, .08);
+            background: rgba(255, 255, 255, .86);
+            box-shadow: var(--shadow-soft);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px 14px;
+            border-bottom: 1px solid rgba(15, 23, 42, .08);
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: rgba(167, 223, 242, .18);
+            color: rgba(15, 23, 42, .86);
+            font-weight: 900;
+            letter-spacing: .01em;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        th.sortable {
+            cursor: pointer;
+        }
+
+        th.sortable:hover {
+            background: rgba(167, 223, 242, .26);
+        }
+
+        td {
+            color: rgba(15, 23, 42, .90);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 12px;
+            color: rgba(15, 23, 42, .92);
+            background: rgba(246, 200, 76, .35);
+            border: 1px solid rgba(231, 182, 46, .45);
+        }
+
+        .muted {
+            color: rgba(71, 85, 105, .92);
+        }
+
+        /* FAQ */
+        .faq {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        /* Contact */
+        .contact {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .contact .box {
+            padding: 18px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(15, 23, 42, .08);
+            background: rgba(255, 255, 255, .86);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .contact p {
+            margin: 0;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+        }
+
+        .contact .row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-top: 12px;
+        }
+
+        .contact .row svg {
+            flex: 0 0 auto;
+            margin-top: 2px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 30px 0 46px;
+            border-top: 1px solid rgba(15, 23, 42, .08);
+            background: rgba(255, 255, 255, .55);
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .fineprint {
+            font-size: 13px;
+            color: rgba(71, 85, 105, .92);
+            max-width: 80ch;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: rgba(15, 23, 42, .50);
+            padding: 18px;
+            z-index: 100;
+        }
+
+        .modal[aria-hidden="false"] {
+            display: grid;
+        }
+
+        .dialog {
+            width: min(520px, 100%);
+            border-radius: 22px;
+            background: rgba(255, 255, 255, .96);
+            border: 1px solid rgba(255, 255, 255, .50);
+            box-shadow: 0 30px 80px rgba(15, 23, 42, .35);
+            overflow: hidden;
+        }
+
+        .dialog header {
+            position: relative;
+            top: auto;
+            background: transparent;
+            border: 0;
+            backdrop-filter: none;
+        }
+
+        .dialog-head {
+            padding: 16px 18px 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dialog-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+        }
+
+        .dialog-sub {
+            margin: 6px 0 0;
+            color: rgba(71, 85, 105, .92);
+            font-size: 14px;
+        }
+
+        .close {
+            border: 1px solid rgba(15, 23, 42, .12);
+            background: rgba(255, 255, 255, .90);
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .close:focus {
+            outline: none;
+            box-shadow: var(--focus);
+        }
+
+        .dialog-body {
+            padding: 16px 18px 18px;
+        }
+
+        .form {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 800;
+            color: rgba(15, 23, 42, .86);
+            display: grid;
+            gap: 6px;
+        }
+
+        input {
+            padding: 12px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(15, 23, 42, .14);
+            background: rgba(246, 251, 255, .90);
+            transition: box-shadow .12s ease, border-color .12s ease;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: var(--focus);
+            border-color: rgba(120, 198, 230, .65);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .error {
+            display: none;
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(239, 68, 68, .10);
+            border: 1px solid rgba(239, 68, 68, .20);
+            color: rgba(127, 29, 29, .95);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .success {
+            display: none;
+            border-radius: 14px;
+            padding: 10px 12px;
+            background: rgba(47, 141, 58, .10);
+            border: 1px solid rgba(47, 141, 58, .18);
+            color: rgba(15, 23, 42, .92);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                padding: 54px 0 54px;
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .rules {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 740px) {
+
+            nav ul,
+            .actions {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .mobile-panel {
+                display: none;
+            }
+
+            header[data-open="true"] .mobile-panel {
+                display: grid;
+                gap: 4px;
+            }
+
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .kpis {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 520px;
+            }
+
+            th,
+            td {
+                padding: 12px 12px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html:focus-within {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+    <header id="siteHeader" data-open="false">
+        <div class="container">
+            <div class="nav" aria-label="Päänavigaatio">
+                <a class="brand" href="#top" aria-label="Kuntokampanja, etusivu">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>Kuntokampanja</span>
+                </a>
+
+                <nav aria-label="Sivun linkit">
+                    <ul id="navList">
+                        <li><a class="navlink" href="#tavoite">Tavoite</a></li>
+                        <li><a class="navlink" href="#miten">Miten toimii</a></li>
+                        <li><a class="navlink" href="#saannot">Säännöt</a></li>
+                        <li><a class="navlink" href="#tulokset">Tulokset</a></li>
+                        <li><a class="navlink" href="#ukk">UKK</a></li>
+                        <li><a class="navlink" href="#yhteys">Yhteystiedot</a></li>
+                    </ul>
+                </nav>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="button" data-open-login>
+                        Kirjaudu tulosportaaliin
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="mobile-toggle" type="button" aria-controls="mobilePanel" aria-expanded="false"
+                    id="mobileToggle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    Valikko
+                </button>
+            </div>
+
+            <div class="mobile-panel" id="mobilePanel" aria-label="Mobiilinavigaatio">
+                <a href="#tavoite" class="navlink">Tavoite</a>
+                <a href="#miten" class="navlink">Miten toimii</a>
+                <a href="#saannot" class="navlink">Säännöt</a>
+                <a href="#tulokset" class="navlink">Tulokset</a>
+                <a href="#ukk" class="navlink">UKK</a>
+                <a href="#yhteys" class="navlink">Yhteystiedot</a>
+                <button class="btn btn-primary" type="button" data-open-login style="justify-content:flex-start;">
+                    Kirjaudu tulosportaaliin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top" aria-label="Hero">
+            <div class="container">
+                <div class="hero-inner">
+                    <div>
+                        <h1>Kuntokampanja</h1>
+                        <p>
+                            Liikutaan yhdessä hyvällä fiiliksellä – kerätään pisteitä, kannustetaan toisiamme
+                            ja seurataan tuloksia helposti yhdestä paikasta.
+                        </p>
+
+                        <div class="hero-ctas">
+                            <button class="btn btn-primary" type="button" data-open-login>
+                                Kirjaudu tulosportaaliin
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+
+                            <a class="btn btn-ghost" href="#miten">
+                                Katso ohjeet
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 5v14M7 14l5 5 5-5" stroke="currentColor" stroke-width="2.4"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <aside class="hero-card" aria-label="Kampanjan avainluvut (demo)">
+                        <div class="kpis">
+                            <div class="kpi" data-kpi>
+                                <div class="label">Kampanjan kesto</div>
+                                <div class="value" data-count-to="10" data-suffix=" viikkoa">0</div>
+                                <div class="hint">Selkeä rytmi & motivaatio</div>
+                            </div>
+                            <div class="kpi" data-kpi>
+                                <div class="label">Tavoite / viikko</div>
+                                <div class="value" data-count-to="2.5" data-decimals="1" data-suffix=" krt">0</div>
+                                <div class="hint">Sopii arkeen</div>
+                            </div>
+                            <div class="kpi" data-kpi>
+                                <div class="label">Hyväntekeväisyys</div>
+                                <div class="value" data-count-to="2000" data-prefix="€">€0</div>
+                                <div class="hint">Valinnainen teema</div>
+                            </div>
+                        </div>
+                        <p class="section-lead" style="margin-top:14px">
+                            Tämä on demoversio asiakkaalle: ulkoasu, rakenne ja kevyet toiminnot.
+                            Varsinainen kirjautuminen ohjataan tuotannossa portaaliin.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="tavoite" aria-label="Tavoite">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Tavoite</h2>
+                        <p class="section-lead">
+                            Kuntokampanja on hyvän mielen yhteinen ponnistus: liikutaan, kannustetaan ja seurataan
+                            edistymistä.
+                            Ideana on tehdä hyvinvoinnista näkyvää ja hauskaa – matalalla kynnyksellä.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid-4" role="list">
+                    <article class="card" role="listitem">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 6.5-7 11-7 11Z"
+                                    stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>Hyvän mielen tapahtuma</h3>
+                        <p>Yhteinen tekeminen ja positiivinen fiilis kannustavat liikkumaan.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 11a4 4 0 1 0-8 0" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                                <path d="M6 20c1.2-3.5 3.7-5 6-5s4.8 1.5 6 5" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>Tiimihenki &amp; motivaatio</h3>
+                        <p>Joukkueet ja kapteenit tekevät kannustamisesta helppoa.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 7h12M8 12h12M8 17h12" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                                <path d="M4 7h.01M4 12h.01M4 17h.01" stroke="currentColor" stroke-width="3.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>Helppo seuranta</h3>
+                        <p>Kirjaukset pysyvät selkeinä ja tulokset näkyvät reaaliaikaisesti.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2v20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                                <path d="M5 9c4 2 10 2 14 0" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                                <path d="M6.5 18c3-2 8-2 11 0" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>Mahdollisuus hyväntekeväisyyteen</h3>
+                        <p>Kampanja voidaan kytkeä myös yhteiseen hyvään – teeman mukaan.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="miten" aria-label="Miten toimii">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Miten toimii</h2>
+                        <p class="section-lead">
+                            Nopea aloitus ja selkeä malli. Joukkueet keräävät pisteitä kirjauksilla – tulokset
+                            päivittyvät automaattisesti.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="steps" role="list" aria-label="Vaiheet">
+                    <article class="step" role="listitem">
+                        <div class="num" aria-hidden="true">1</div>
+                        <h3>Perusta joukkue</h3>
+                        <p>Nimeä joukkue ja kerää mukaan osallistujat.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="num" aria-hidden="true">2</div>
+                        <h3>Valitse kapteeni</h3>
+                        <p>Kapteeni seuraa tilannetta ja kannustaa joukkuetta.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="num" aria-hidden="true">3</div>
+                        <h3>Kirjaa liikuntakerrat</h3>
+                        <p>Lisää kirjaukset helposti – yksi merkintä päivässä.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="num" aria-hidden="true">4</div>
+                        <h3>Seuraa tuloksia</h3>
+                        <p>Näe pisteet ja tavoitetaso reaaliajassa tulostaulusta.</p>
+                    </article>
+                </div>
+
+                <div class="note" aria-label="Huomiot">
+                    <div class="pill">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2.3" />
+                        </svg>
+                        <span><strong>1 piste</strong> = vähintään <strong>30 min</strong> liikuntaa</span>
+                    </div>
+                    <div class="pill">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M7 12h10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+                            <path d="M12 7v10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2.3" />
+                        </svg>
+                        <span><strong>1 merkintä / päivä</strong>, maks. <strong>7 / vko</strong> (teemaviikoilla voi
+                            vaihdella)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="saannot" aria-label="Säännöt">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Säännöt</h2>
+                        <p class="section-lead">
+                            Selkeät pelisäännöt pitävät kampanjan reiluna ja helppona kaikille.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="rules">
+                    <div class="surface" style="padding:18px;">
+                        <ul>
+                            <li>Kirjaa liikunta kerran päivässä – säännöllisyys ratkaisee.</li>
+                            <li>Pisteytys perustuu vähintään 30 minuutin liikuntaan per merkintä.</li>
+                            <li>Joukkueet vertaillaan viikkotasolla; tavoite kannustaa tasaisuuteen.</li>
+                            <li>Kapteeni seuraa joukkueen tilannetta ja muistuttaa kirjauksista.</li>
+                            <li>Reilu peli: merkinnät tehdään oman suorituksen mukaan.</li>
+                        </ul>
+                    </div>
+
+                    <details>
+                        <summary>
+                            Lisää sääntöjä
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            <ul>
+                                <li>Teemaviikoilla voidaan käyttää erillistä tavoitetta tai pisteytysmaksimia.</li>
+                                <li>Poissaolot ja poikkeukset käsitellään kampanjan ohjeiden mukaisesti (esim. sairaus).
+                                </li>
+                                <li>Mahdolliset palkinnot tai hyväntekeväisyys-kytkös määritellään kampanjakohtaisesti.
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="tulokset" aria-label="Tulokset">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Tulokset</h2>
+                        <p class="section-lead">
+                            Alla on demotulostaulu. Oikeassa järjestelmässä taulukko päivittyy automaattisesti
+                            kirjauksista.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-wrap">
+                    <div class="results-top">
+                        <div class="pill" aria-label="Johtava joukkue">
+                            <span class="badge" id="leaderBadge">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M8 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                                    <path d="M12 17V5" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" />
+                                    <path d="M7 6l5-3 5 3-5 3-5-3Z" stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Johtaa: –
+                            </span>
+                            <span class="muted">Klikkaa sarakeotsikkoa lajitteluun</span>
+                        </div>
+
+                        <a class="link-cta" href="http://kuntokampanja.chemigate.fi/" target="_blank" rel="noopener">
+                            Avaa reaaliaikaiset tulokset
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M14 3h7v7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M21 3l-9 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M10 7H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-4" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="table" role="region" aria-label="Tulostaulu (demo)" tabindex="0">
+                        <table id="resultsTable">
+                            <thead>
+                                <tr>
+                                    <th>Joukkue</th>
+                                    <th class="sortable" data-sort="points" aria-sort="none">
+                                        Pisteitä / vko
+                                        <span class="muted" aria-hidden="true">↕</span>
+                                    </th>
+                                    <th>Henkilöä tavoitteessa</th>
+                                    <th class="sortable" data-sort="updated" aria-sort="none">
+                                        Viimeksi päivitetty
+                                        <span class="muted" aria-hidden="true">↕</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsBody">
+                                <!-- injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ukk" aria-label="Usein kysyttyä">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>UKK</h2>
+                        <p class="section-lead">
+                            Tässä yleisimpiä kysymyksiä kampanjasta. Lisäkysymyksissä ota yhteyttä: <a
+                                href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq">
+                    <details>
+                        <summary>
+                            Kuka voi osallistua?
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            Kampanja on tarkoitettu sovitulle osallistujaryhmälle (esim. asiakkaat, yhteistyökumppanit
+                            tai yrityksen henkilöstö) kampanjan ohjeistuksen mukaisesti.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Kuka kirjaa tulokset?
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            Yleensä jokainen osallistuja tekee omat kirjauksensa. Tarvittaessa joukkueen kapteeni voi
+                            tukea ja muistuttaa kirjauksista.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Miten sairauspäivät huomioidaan?
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            Sairastapauksissa toimitaan kampanjan ohjeiden mukaan. Tavoite on kannustaa hyvinvointiin,
+                            ei kuormittaa – poikkeukset käsitellään reilusti.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Mitä jos viikko jää välistä?
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            Ei haittaa – kampanja on maraton, ei sprintti. Seuraavalla viikolla voi jatkaa normaalisti.
+                            Tärkeintä on tasainen tekeminen ja kannustus.
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>
+                            Mihin otan yhteyttä ongelmissa?
+                            <span class="chev" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="content">
+                            Lähetä viesti osoitteeseen <a
+                                href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a>. Lisää viestiin
+                            joukkueen nimi ja lyhyt kuvaus tilanteesta.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="yhteys" aria-label="Yhteystiedot">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2>Yhteystiedot</h2>
+                        <p class="section-lead">
+                            Tämä demo näyttää uuden laskeutumissivun rakenteen ja ilmeen. Sisällöt, säännöt ja
+                            linkitykset voidaan hienosäätää kampanjakohtaisesti.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact">
+                    <div class="box">
+                        <h3>Ota yhteyttä</h3>
+                        <p>Tarvitsetko apua kampanjan järjestämisessä tai portaalin käytössä?</p>
+
+                        <div class="row">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2.2" />
+                                <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div>
+                                <div style="font-weight:900">marketing@chemigate.fi</div>
+                                <div class="muted" style="font-size:13px;">Vastaamme mahdollisimman pian.</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 21s7-4.5 7-11a7 7 0 0 0-14 0c0 6.5 7 11 7 11Z" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 10.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor"
+                                    stroke-width="2.2" />
+                            </svg>
+                            <div>
+                                <div style="font-weight:900">Osoitteet</div>
+                                <div class="muted" style="font-size:13px;">(paikkamerkki) Chemigate Oy, Kauppakatu 1,
+                                    00000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <h3>Kirjautuminen (demo)</h3>
+                        <p>Asiakkaan demo: painike avaa modaalin. Tuotannossa ohjaus linkitetään tulosportaaliin.</p>
+                        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                            <button class="btn btn-primary" type="button" data-open-login>Kirjaudu
+                                tulosportaaliin</button>
+                            <a class="btn btn-ghost" href="#tulokset">Katso tulostaulu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer aria-label="Alatunniste">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <div class="brand" style="gap:10px;">
+                        <span class="brand-mark" aria-hidden="true"></span>
+                        <span>Chemigate</span>
+                    </div>
+                    <p class="fineprint" style="margin:10px 0 0;">
+                        Demo one-pager: kaikki CSS ja JS on upotettu samaan tiedostoon. Sisällöt ja linkit voidaan
+                        sovittaa kampanjan vaatimuksiin.
+                    </p>
+                </div>
+                <div class="fineprint">
+                    <div><strong>Yhteys:</strong> <a href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a>
+                    </div>
+                    <div style="margin-top:6px;"><strong>Osoite:</strong> (paikkamerkki) Kauppakatu 1, 00000</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="loginTitle">
+        <div class="dialog">
+            <div class="dialog-head">
+                <div>
+                    <h3 class="dialog-title" id="loginTitle">Kirjaudu tulosportaaliin (demo)</h3>
+                    <p class="dialog-sub">Tämä on esittelymodaali. Tuotannossa kirjautuminen ohjataan portaaliin.</p>
+                </div>
+                <button class="close" type="button" aria-label="Sulje" id="closeModal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="error" id="loginError" role="alert"></div>
+                <div class="success" id="loginSuccess" role="status"></div>
+
+                <form class="form" id="loginForm" novalidate>
+                    <label>
+                        Joukkuekoodi
+                        <input name="team" autocomplete="off" inputmode="text" placeholder="Esim. TEAM-123" required
+                            aria-required="true" />
+                    </label>
+
+                    <label>
+                        Salasana
+                        <input name="password" type="password" autocomplete="off" placeholder="••••••••" required
+                            aria-required="true" />
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="btn btn-ghost" type="button" id="cancelLogin">Peruuta</button>
+                        <button class="btn btn-primary" type="submit">Kirjaudu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Utilities
+        const $ = (sel, root = document) => root.querySelector(sel);
+        const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+        // Smooth scroll (respects reduced motion)
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const smoothScrollTo = (hash) => {
+            const el = document.querySelector(hash);
+            if (!el) return;
+            el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        };
+
+        // Mobile menu
+        const header = $("#siteHeader");
+        const mobileToggle = $("#mobileToggle");
+        mobileToggle?.addEventListener("click", () => {
+            const open = header.getAttribute("data-open") === "true";
+            header.setAttribute("data-open", String(!open));
+            mobileToggle.setAttribute("aria-expanded", String(!open));
+        });
+
+        // Close mobile menu on nav click
+        $$("#mobilePanel a").forEach(a => {
+            a.addEventListener("click", () => {
+                header.setAttribute("data-open", "false");
+                mobileToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Intercept anchor clicks for smooth scrolling
+        $$('a[href^="#"]').forEach(a => {
+            a.addEventListener("click", (e) => {
+                const href = a.getAttribute("href");
+                if (!href || href === "#") return;
+                e.preventDefault();
+                history.pushState(null, "", href);
+                smoothScrollTo(href);
+            });
+        });
+
+        // Active nav highlighting
+        const navLinks = $$("#navList .navlink");
+        const sections = ["#tavoite", "#miten", "#saannot", "#tulokset", "#ukk", "#yhteys"]
+            .map(id => document.querySelector(id))
+            .filter(Boolean);
+
+        const setActive = (id) => {
+            navLinks.forEach(a => {
+                const isActive = a.getAttribute("href") === id;
+                a.setAttribute("aria-current", isActive ? "true" : "false");
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            const visible = entries.filter(e => e.isIntersecting)
+                .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (visible?.target?.id) setActive("#" + visible.target.id);
+        }, { root: null, threshold: [0.25, 0.4, 0.6], rootMargin: "-20% 0px -70% 0px" });
+
+        sections.forEach(s => observer.observe(s));
+        // Default active
+        setActive("#tavoite");
+
+        // Modal login
+        const modal = $("#loginModal");
+        const closeModalBtn = $("#closeModal");
+        const cancelLoginBtn = $("#cancelLogin");
+        const loginForm = $("#loginForm");
+        const loginError = $("#loginError");
+        const loginSuccess = $("#loginSuccess");
+        let lastFocused = null;
+
+        const openModal = () => {
+            lastFocused = document.activeElement;
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            // focus first input
+            const firstInput = modal.querySelector("input");
+            firstInput?.focus();
+            // clear messages
+            loginError.style.display = "none";
+            loginSuccess.style.display = "none";
+            loginForm.reset();
+        };
+
+        const closeModal = () => {
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+            lastFocused?.focus?.();
+        };
+
+        $$("[data-open-login]").forEach(btn => btn.addEventListener("click", openModal));
+        closeModalBtn?.addEventListener("click", closeModal);
+        cancelLoginBtn?.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (modal.getAttribute("aria-hidden") === "false") {
+                if (e.key === "Escape") closeModal();
+                // simple focus trap
+                if (e.key === "Tab") {
+                    const focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+                        .filter(el => !el.hasAttribute("disabled"));
+                    if (!focusables.length) return;
+                    const first = focusables[0];
+                    const last = focusables[focusables.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            }
+        });
+
+        loginForm?.addEventListener("submit", (e) => {
+            e.preventDefault();
+            loginError.style.display = "none";
+            loginSuccess.style.display = "none";
+
+            const data = new FormData(loginForm);
+            const team = String(data.get("team") || "").trim();
+            const password = String(data.get("password") || "").trim();
+
+            if (team.length < 4 || password.length < 4) {
+                loginError.textContent = "Täytä joukkuekoodi ja salasana (vähintään 4 merkkiä).";
+                loginError.style.display = "block";
+                return;
+            }
+
+            loginSuccess.textContent = "Demo: kirjautuminen onnistui (ei oikeaa autentikointia). Tuotannossa ohjaus /Account/Login.";
+            loginSuccess.style.display = "block";
+
+            setTimeout(() => closeModal(), 1200);
+        });
+
+        // Results table (demo data + sorting)
+        const demoRows = [
+            { team: "Kevätkipinä", points: 42, target: "12/14", updated: "2026-01-14 09:12" },
+            { team: "Askelvoima", points: 39, target: "10/12", updated: "2026-01-13 18:40" },
+            { team: "Hyvä Fiilis", points: 44, target: "14/16", updated: "2026-01-14 07:55" },
+            { team: "Sisu Sprint", points: 33, target: "8/11", updated: "2026-01-12 16:05" },
+            { team: "Liike & Ilo", points: 36, target: "9/13", updated: "2026-01-13 11:27" }
+        ];
+
+        const tbody = $("#resultsBody");
+        const leaderBadge = $("#leaderBadge");
+        let sortState = { key: null, dir: "desc" }; // dir: asc|desc
+
+        const parseDate = (s) => {
+            // "YYYY-MM-DD HH:mm"
+            const [d, t] = s.split(" ");
+            const [Y, M, D] = d.split("-").map(Number);
+            const [h, m] = t.split(":").map(Number);
+            return new Date(Y, (M - 1), D, h, m, 0, 0).getTime();
+        };
+
+        const renderTable = (rows) => {
+            tbody.innerHTML = rows.map(r => {
+                const isLeader = r.__leader === true;
+                return `
+          <tr>
+            <td>${escapeHtml(r.team)} ${isLeader ? '<span class="badge" style="margin-left:10px;">Johtaa</span>' : ""}</td>
+            <td><strong>${r.points}</strong></td>
+            <td class="muted">${escapeHtml(r.target)}</td>
+            <td class="muted">${escapeHtml(r.updated)}</td>
+          </tr>
+        `;
+            }).join("");
+
+            const leader = rows.slice().sort((a, b) => b.points - a.points)[0];
+            leaderBadge.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 17V5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M7 6l5-3 5 3-5 3-5-3Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Johtaa: ${escapeHtml(leader.team)}
+      `;
+        };
+
+        const applyLeaderFlag = (rows) => {
+            const max = Math.max(...rows.map(r => r.points));
+            return rows.map(r => ({ ...r, __leader: r.points === max }));
+        };
+
+        const sortRows = (key) => {
+            const dir = (sortState.key === key && sortState.dir === "desc") ? "asc" : "desc";
+            sortState = { key, dir };
+
+            const sorted = demoRows.slice().sort((a, b) => {
+                let av, bv;
+                if (key === "points") { av = a.points; bv = b.points; }
+                else if (key === "updated") { av = parseDate(a.updated); bv = parseDate(b.updated); }
+                else { av = a.team.localeCompare(b.team, "fi"); bv = 0; }
+
+                const cmp = (av > bv) ? 1 : (av < bv ? -1 : 0);
+                return dir === "asc" ? cmp : -cmp;
+            });
+
+            // update aria-sort
+            $$("th[data-sort]").forEach(th => th.setAttribute("aria-sort", "none"));
+            const th = $(`th[data-sort="${key}"]`);
+            if (th) th.setAttribute("aria-sort", dir === "asc" ? "ascending" : "descending");
+
+            renderTable(applyLeaderFlag(sorted));
+        };
+
+        function escapeHtml(str) {
+            return String(str)
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        // init table (default sort by points desc)
+        sortRows("points");
+
+        // sorting handlers
+        $$("th.sortable").forEach(th => {
+            th.addEventListener("click", () => sortRows(th.getAttribute("data-sort")));
+            th.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    sortRows(th.getAttribute("data-sort"));
+                }
+            });
+            th.setAttribute("tabindex", "0");
+            th.setAttribute("role", "button");
+            th.setAttribute("aria-label", th.textContent.trim() + " (lajittele)");
+        });
+
+        // KPI count-up (IntersectionObserver)
+        const kpiEls = $$("[data-kpi]");
+        const countUp = (el) => {
+            const valEl = el.querySelector("[data-count-to]");
+            if (!valEl || valEl.dataset.done === "true") return;
+
+            const to = Number(valEl.getAttribute("data-count-to"));
+            const decimals = Number(valEl.getAttribute("data-decimals") || "0");
+            const prefix = valEl.getAttribute("data-prefix") || "";
+            const suffix = valEl.getAttribute("data-suffix") || "";
+            const duration = prefersReducedMotion ? 1 : 900;
+
+            const start = performance.now();
+            const from = 0;
+
+            const tick = (now) => {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+                const current = from + (to - from) * eased;
+                valEl.textContent = `${prefix}${current.toFixed(decimals)}${suffix}`;
+                if (t < 1) requestAnimationFrame(tick);
+                else {
+                    valEl.textContent = `${prefix}${to.toFixed(decimals)}${suffix}`;
+                    valEl.dataset.done = "true";
+                }
+            };
+            requestAnimationFrame(tick);
+        };
+
+        if ("IntersectionObserver" in window) {
+            const kpiObs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) countUp(entry.target);
+                });
+            }, { threshold: 0.35 });
+            kpiEls.forEach(el => kpiObs.observe(el));
+        } else {
+            // fallback
+            kpiEls.forEach(countUp);
+        }
+    </script>
+</body>
+
+</html>
