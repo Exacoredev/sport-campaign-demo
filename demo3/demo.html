@@ -1,0 +1,471 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="fi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Kuntokampanja – Demo one-pager</title>
+
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Siirry sisältöön</a>
+
+    <header class="site-header" id="siteHeader" data-open="false">
+        <div class="container">
+            <div class="nav" aria-label="Päänavigaatio">
+                <a class="brand" href="#top" aria-label="Kuntokampanja, etusivu">
+                    <span class="brand-mark" aria-hidden="true">
+                        <span class="mark-spark"></span>
+                    </span>
+                    <span class="brand-text">Kuntokampanja</span>
+                </a>
+
+                <nav class="nav-desktop" aria-label="Sivun linkit">
+                    <ul id="navList">
+                        <li><a class="navlink" href="#tavoite">Tavoite</a></li>
+                        <li><a class="navlink" href="#miten">Miten toimii</a></li>
+                        <li><a class="navlink" href="#saannot">Säännöt</a></li>
+                        <li><a class="navlink" href="#tulokset">Tulokset</a></li>
+                        <li><a class="navlink" href="#ukk">UKK</a></li>
+                        <li><a class="navlink" href="#yhteys">Yhteystiedot</a></li>
+                    </ul>
+                </nav>
+
+                <div class="actions nav-desktop">
+                    <button class="btn btn-primary" type="button" data-open-login>
+                        Kirjaudu tulosportaaliin
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="mobile-toggle" type="button" aria-controls="mobilePanel" aria-expanded="false"
+                    id="mobileToggle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    Valikko
+                </button>
+            </div>
+
+            <div class="mobile-panel" id="mobilePanel" aria-label="Mobiilinavigaatio">
+                <a href="#tavoite" class="navlink">Tavoite</a>
+                <a href="#miten" class="navlink">Miten toimii</a>
+                <a href="#saannot" class="navlink">Säännöt</a>
+                <a href="#tulokset" class="navlink">Tulokset</a>
+                <a href="#ukk" class="navlink">UKK</a>
+                <a href="#yhteys" class="navlink">Yhteystiedot</a>
+                <button class="btn btn-primary" type="button" data-open-login style="justify-content:flex-start;">
+                    Kirjaudu tulosportaaliin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Decorative scene layer (clouds, hills) -->
+        <div class="scene" aria-hidden="true">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+            <div class="cloud c3"></div>
+            <div class="hill h1"></div>
+            <div class="hill h2"></div>
+            <div class="hill h3"></div>
+        </div>
+
+        <section class="hero" id="top" aria-label="Hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <div class="hero-badge" aria-label="Kampanja">
+                        <span class="dot"></span>
+                        Liikutaan yhdessä – pisteet talteen!
+                    </div>
+
+                    <h1>Kuntokampanja</h1>
+                    <p>
+                        Hyvän mielen kampanja, jossa joukkueet keräävät pisteitä liikunnasta.
+                        Helppo kirjata, hauska seurata ja vielä hauskempi kannustaa.
+                    </p>
+
+                    <div class="hero-ctas">
+                        <button class="btn btn-primary" type="button" data-open-login>
+                            Kirjaudu tulosportaaliin
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M10 17l5-5-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </button>
+
+                        <a class="btn btn-ghost" href="#miten">
+                            Katso ohjeet
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 5v14M7 14l5 5 5-5" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="hero-notes" aria-label="Nopeat säännöt">
+                        <div class="pill">
+                            <span class="pill-ico" aria-hidden="true">⭐</span>
+                            <span><strong>1 piste</strong> = vähintään <strong>30 min</strong> liikuntaa</span>
+                        </div>
+                        <div class="pill">
+                            <span class="pill-ico" aria-hidden="true">🗓️</span>
+                            <span><strong>1 merkintä / päivä</strong>, maks. <strong>7 / vko</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="hero-panel" aria-label="Kampanjan avainluvut (demo)">
+                    <div class="panel-top">
+                        <div class="panel-title">Tilanne (demo)</div>
+                        <div class="panel-sub">Päivittyy kirjauksista</div>
+                    </div>
+
+                    <div class="kpis">
+                        <div class="kpi" data-kpi>
+                            <div class="kpi-label">Kesto</div>
+                            <div class="kpi-value" data-count-to="10" data-suffix=" viikkoa">0</div>
+                            <div class="kpi-hint">Selkeä rytmi</div>
+                        </div>
+                        <div class="kpi" data-kpi>
+                            <div class="kpi-label">Tavoite / vko</div>
+                            <div class="kpi-value" data-count-to="2.5" data-decimals="1" data-suffix=" krt">0</div>
+                            <div class="kpi-hint">Sopii arkeen</div>
+                        </div>
+                        <div class="kpi" data-kpi>
+                            <div class="kpi-label">Hyväntekeväisyys</div>
+                            <div class="kpi-value" data-count-to="2000" data-prefix="€">€0</div>
+                            <div class="kpi-hint">Valinnainen</div>
+                        </div>
+                    </div>
+
+                    <div class="panel-callout">
+                        <strong>Demo:</strong> kirjautuminen avaa modaalin. Tuotannossa painike linkittää
+                        <code>/Account/Login</code>.
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Use the attached image as a “poster” element, like in the old page -->
+            <div class="hero-art container" aria-hidden="true">
+                <div class="poster">
+                    <img src="./Chemigate-kuntokampanja26-header-1920x750-1-1500x500.webp" alt="" loading="eager" />
+                </div>
+            </div>
+        </section>
+
+        <section id="tavoite" class="section" aria-label="Tavoite">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Tavoite</h2>
+                    <p class="section-lead">
+                        Kuntokampanja tekee liikkumisesta yhteisen pelin: pieniä tekoja, isoa fiilistä.
+                        Tarkoitus on innostaa, vahvistaa tiimihenkeä ja tehdä edistymisestä näkyvää.
+                    </p>
+                </div>
+
+                <div class="cards" role="list">
+                    <article class="card" role="listitem">
+                        <div class="card-ico" aria-hidden="true">💛</div>
+                        <h3>Hyvän mielen tapahtuma</h3>
+                        <p>Liikutaan rennosti ja kannustetaan – jokainen piste on onnistuminen.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="card-ico" aria-hidden="true">🤝</div>
+                        <h3>Tiimihenki &amp; motivaatio</h3>
+                        <p>Joukkueet ja kapteenit tuovat tekemiseen rytmiä ja tsemppiä.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="card-ico" aria-hidden="true">📋</div>
+                        <h3>Helppo seuranta</h3>
+                        <p>Yksi merkintä päivässä – tulostaulu näyttää tilanteen yhdellä silmäyksellä.</p>
+                    </article>
+
+                    <article class="card" role="listitem">
+                        <div class="card-ico" aria-hidden="true">🎁</div>
+                        <h3>Mahdollisuus hyväntekeväisyyteen</h3>
+                        <p>Kampanjaan voidaan liittää yhteinen hyväntekeväisyysteema.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="miten" class="section section-alt" aria-label="Miten toimii">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Miten toimii</h2>
+                    <p class="section-lead">
+                        Aloitus on nopea. Perustetaan joukkueet, valitaan kapteeni ja kirjataan liikunta.
+                        Tulokset päivittyvät automaattisesti.
+                    </p>
+                </div>
+
+                <div class="steps" role="list" aria-label="Vaiheet">
+                    <article class="step" role="listitem">
+                        <div class="step-num" aria-hidden="true">1</div>
+                        <h3>Perusta joukkue</h3>
+                        <p>Nimeä joukkue ja kutsu osallistujat mukaan.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="step-num" aria-hidden="true">2</div>
+                        <h3>Valitse kapteeni</h3>
+                        <p>Kapteeni seuraa tilannetta ja kannustaa kirjauksiin.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="step-num" aria-hidden="true">3</div>
+                        <h3>Kirjaa liikuntakerrat</h3>
+                        <p>Merkitse päivän liikkuminen helposti – yksi merkintä päivässä.</p>
+                    </article>
+                    <article class="step" role="listitem">
+                        <div class="step-num" aria-hidden="true">4</div>
+                        <h3>Seuraa tuloksia</h3>
+                        <p>Näe pisteet ja tavoitetaso reaaliajassa tulostaulusta.</p>
+                    </article>
+                </div>
+
+                <div class="mini-rules" aria-label="Pisteytys">
+                    <div class="mini-rule"><span aria-hidden="true">⭐</span> 1 piste = vähintään 30 min liikuntaa</div>
+                    <div class="mini-rule"><span aria-hidden="true">🗓️</span> 1 merkintä / päivä, maks. 7 / vko
+                        (teemaviikoilla voi vaihdella)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="saannot" class="section" aria-label="Säännöt">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Säännöt</h2>
+                    <p class="section-lead">
+                        Pidetään peli reiluna ja helppona: selkeät säännöt, sopiva tavoite ja läpinäkyvä seuranta.
+                    </p>
+                </div>
+
+                <div class="rules">
+                    <div class="rules-box">
+                        <ul>
+                            <li>Kirjaa liikunta kerran päivässä (maks. 7 / viikko).</li>
+                            <li>Yksi merkintä = vähintään 30 min liikuntaa.</li>
+                            <li>Joukkueita vertaillaan viikkotasolla – tasaisuus palkitaan.</li>
+                            <li>Kapteeni voi tukea, muistuttaa ja seurata joukkueen tilannetta.</li>
+                            <li>Reilu peli: kirjaukset tehdään oman suorituksen mukaan.</li>
+                        </ul>
+                    </div>
+
+                    <details class="accordion">
+                        <summary>
+                            Lisää sääntöjä
+                            <span class="chev" aria-hidden="true">▾</span>
+                        </summary>
+                        <div class="acc-body">
+                            <ul>
+                                <li>Teemaviikoilla voidaan käyttää erillistä tavoitetta tai pisteytysmaksimia.</li>
+                                <li>Poissaolot ja poikkeukset käsitellään kampanjan ohjeiden mukaan (esim. sairaus).
+                                </li>
+                                <li>Mahdolliset palkinnot tai hyväntekeväisyys-kytkös määritellään kampanjakohtaisesti.
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="tulokset" class="section section-alt" aria-label="Tulokset">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Tulokset</h2>
+                    <p class="section-lead">
+                        Demotulostaulu (asiakkaan esittely). Oikeassa järjestelmässä taulukko päivittyy kirjauksista.
+                    </p>
+                </div>
+
+                <div class="results-top">
+                    <div class="leader" aria-label="Johtava joukkue">
+                        <span class="leader-badge" id="leaderBadge">🏆 Johtaa: –</span>
+                        <span class="hint">Klikkaa “Pisteitä / vko” tai “Viimeksi päivitetty” lajitteluun.</span>
+                    </div>
+
+                    <a class="link-cta" href="http://kuntokampanja.chemigate.fi/" target="_blank" rel="noopener">
+                        Avaa reaaliaikaiset tulokset ↗
+                    </a>
+                </div>
+
+                <div class="table-wrap" role="region" aria-label="Tulostaulu (demo)" tabindex="0">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Joukkue</th>
+                                <th class="sortable" data-sort="points" aria-sort="none">Pisteitä / vko <span
+                                        aria-hidden="true">↕</span></th>
+                                <th>Henkilöä tavoitteessa</th>
+                                <th class="sortable" data-sort="updated" aria-sort="none">Viimeksi päivitetty <span
+                                        aria-hidden="true">↕</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="ukk" class="section" aria-label="Usein kysyttyä">
+            <div class="container">
+                <div class="section-head">
+                    <h2>UKK</h2>
+                    <p class="section-lead">
+                        Yleisimpiä kysymyksiä. Lisätiedot: <a
+                            href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a>
+                    </p>
+                </div>
+
+                <div class="faq">
+                    <details class="accordion">
+                        <summary>Kuka voi osallistua? <span class="chev" aria-hidden="true">▾</span></summary>
+                        <div class="acc-body">Kampanja on tarkoitettu sovitulle osallistujaryhmälle kampanjan
+                            ohjeistuksen mukaisesti.</div>
+                    </details>
+
+                    <details class="accordion">
+                        <summary>Kuka kirjaa tulokset? <span class="chev" aria-hidden="true">▾</span></summary>
+                        <div class="acc-body">Yleensä jokainen osallistuja kirjaa omat suorituksensa. Kapteeni voi tukea
+                            ja muistuttaa.</div>
+                    </details>
+
+                    <details class="accordion">
+                        <summary>Miten sairauspäivät huomioidaan? <span class="chev" aria-hidden="true">▾</span>
+                        </summary>
+                        <div class="acc-body">Poikkeukset käsitellään kampanjan ohjeiden mukaan. Tavoite on hyvinvointi,
+                            ei kuormitus.</div>
+                    </details>
+
+                    <details class="accordion">
+                        <summary>Mitä jos viikko jää välistä? <span class="chev" aria-hidden="true">▾</span></summary>
+                        <div class="acc-body">Ei haittaa – seuraavalla viikolla voi jatkaa normaalisti. Tasaisuus
+                            ratkaisee pitkällä aikavälillä.</div>
+                    </details>
+
+                    <details class="accordion">
+                        <summary>Mihin otan yhteyttä ongelmissa? <span class="chev" aria-hidden="true">▾</span>
+                        </summary>
+                        <div class="acc-body">Lähetä viesti osoitteeseen <a
+                                href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a> ja kerro joukkueen nimi
+                            + tilanne.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="yhteys" class="section" aria-label="Yhteystiedot">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Yhteystiedot</h2>
+                    <p class="section-lead">
+                        Tämä on esittelysivu asiakkaalle: rakenne, ulkoasu ja kevyet toiminnot. Sisältö ja säännöt
+                        voidaan muokata kampanjakohtaisesti.
+                    </p>
+                </div>
+
+                <div class="contact">
+                    <div class="contact-box">
+                        <h3>Ota yhteyttä</h3>
+                        <p>Tarvitsetko apua kampanjan järjestämisessä tai portaalin käytössä?</p>
+                        <div class="contact-row">
+                            <span class="contact-ico" aria-hidden="true">✉️</span>
+                            <div>
+                                <div class="contact-strong">marketing@chemigate.fi</div>
+                                <div class="contact-muted">Vastaamme mahdollisimman pian.</div>
+                            </div>
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-ico" aria-hidden="true">📍</span>
+                            <div>
+                                <div class="contact-strong">Osoitteet</div>
+                                <div class="contact-muted">(paikkamerkki) Chemigate Oy, Kauppakatu 1, 00000</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-box">
+                        <h3>Kirjautuminen (demo)</h3>
+                        <p>“Kirjaudu” avaa modaalin. Tuotannossa ohjaus linkitetään <code>/Account/Login</code>.</p>
+                        <div class="contact-actions">
+                            <button class="btn btn-primary" type="button" data-open-login>Kirjaudu
+                                tulosportaaliin</button>
+                            <a class="btn btn-ghost" href="#tulokset">Katso tulostaulu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" aria-label="Alatunniste">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <div class="brand footer-brand">
+                    <span class="brand-mark" aria-hidden="true"><span class="mark-spark"></span></span>
+                    <span class="brand-text">Chemigate</span>
+                </div>
+                <div class="fineprint">
+                    Demo one-pager: CSS ja JS erillisissä tiedostoissa. Sisältö ja linkit voidaan sovittaa kampanjaan.
+                </div>
+            </div>
+            <div class="footer-right">
+                <div><strong>Yhteys:</strong> <a href="mailto:marketing@chemigate.fi">marketing@chemigate.fi</a></div>
+                <div class="fineprint"><strong>Osoite:</strong> (paikkamerkki) Kauppakatu 1, 00000</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="loginTitle">
+        <div class="dialog">
+            <div class="dialog-head">
+                <div>
+                    <h3 class="dialog-title" id="loginTitle">Kirjaudu tulosportaaliin (demo)</h3>
+                    <p class="dialog-sub">Tämä on esittelymodaali. Tuotannossa kirjautuminen ohjataan portaaliin.</p>
+                </div>
+                <button class="close" type="button" aria-label="Sulje" id="closeModal">✕</button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="msg msg-error" id="loginError" role="alert"></div>
+                <div class="msg msg-success" id="loginSuccess" role="status"></div>
+
+                <form class="form" id="loginForm" novalidate>
+                    <label>
+                        Joukkuekoodi
+                        <input name="team" autocomplete="off" inputmode="text" placeholder="Esim. TEAM-123" required
+                            aria-required="true" />
+                    </label>
+
+                    <label>
+                        Salasana
+                        <input name="password" type="password" autocomplete="off" placeholder="••••••••" required
+                            aria-required="true" />
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="btn btn-ghost" type="button" id="cancelLogin">Peruuta</button>
+                        <button class="btn btn-primary" type="submit">Kirjaudu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
